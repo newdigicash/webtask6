@@ -1,0 +1,38 @@
+<main class="home-container">
+  <section class="home-card" aria-labelledby="home-title">
+    <header class="home-header">
+      <div>
+        <h1 id="home-title">Panel principal</h1>
+        <p class="subtitle">Sesión activa con validación en el servidor</p>
+      </div>
+
+      <button
+        type="button"
+        class="btn-logout"
+        [disabled]="authService.cargando()"
+        (click)="cerrarSesion()"
+      >
+        @if (authService.cargando()) {
+          Cerrando sesión...
+        } @else {
+          Cerrar sesión
+        }
+      </button>
+    </header>
+
+    @if (authService.validandoSesion()) {
+      <p class="status-text" aria-live="polite">Validando sesión en el servidor...</p>
+    } @else if (authService.usuario(); as usuario) {
+      <dl class="user-details">
+        <div>
+          <dt>Nombre</dt>
+          <dd>{{ usuario.nombre }}</dd>
+        </div>
+        <div>
+          <dt>Rol</dt>
+          <dd>{{ usuario.rolEtiqueta }}</dd>
+        </div>
+      </dl>
+    }
+  </section>
+</main>
